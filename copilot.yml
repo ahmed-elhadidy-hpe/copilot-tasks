@@ -26,7 +26,7 @@ tasks:
         COPILOT_CMD="$COPILOT_CMD --allow-all-paths --allow-all-tools -p '{{.PROMPT}}'"
         
         echo "Running: $COPILOT_CMD"
-        # eval $COPILOT_CMD
+        eval $COPILOT_CMD
     vars:
       DIRS: '{{.DIRS | default ""}}'
     requires:
