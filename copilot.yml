@@ -1,0 +1,35 @@
+version: '3'
+
+tasks:
+  copilot:
+    desc: "Run copilot command with model and prompt (optionally with directories)"
+    cmds:
+      - |
+        set -e
+        if [ -z "{{.MODEL}}" ]; then
+          echo "Error: MODEL is required"
+          exit 1
+        fi
+        if [ -z "{{.PROMPT}}" ]; then
+          echo "Error: PROMPT is required"
+          exit 1
+        fi
+        
+        COPILOT_CMD="copilot --model {{.MODEL}}"
+        
+        {{range $dir := .DIRS | split ","}}
+        {{if $dir}}
+        COPILOT_CMD="$COPILOT_CMD --add-dir {{$dir}}"
+        {{end}}
+        {{end}}
+        
+        COPILOT_CMD="$COPILOT_CMD --allow-all-paths --allow-all-tools -p '{{.PROMPT}}'"
+        
+        echo "Running: $COPILOT_CMD"
+        # eval $COPILOT_CMD
+    vars:
+      DIRS: '{{.DIRS | default ""}}'
+    requires:
+      vars:
+        - MODEL
+        - PROMPT

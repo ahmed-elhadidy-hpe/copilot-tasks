@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+includes:
+  copilot: 
+    taskfile: ./copilot.yml
+    internal: true
+
+vars:
+  copilot_prompt: |
+    Giving morpheus-ui repo, analyze the codebase and understand it,
+    
+    then work on previously generated Morpheus_Billing_System_Documentation.md,
+    
+    then giving the script \"morpheus-ui/morpheus-core/DatabaseFiles/PreconditionsForUsageAccumulation.sql\" 
+    that seed data for simulating billing for running container,
+
+    then focus on understanding all components and services that provide the billing functionalities in morpheus-ui, 
+    and how they are related to each other, and how they serve the billing system,
+
+    then generate or update MD  document that describe  all components and services that contribute to billing,with its 
+    relationships hierarchy , you can generate diagrams using draw.io for more elaboration, in generated MD document 
+    elaborate more the why and how the components services purpose and interactions with each other, and how they serve the 
+    billing system in morpheus-ui,
+
+    then elaborate the different flavor of pricing models that morpheus-ui support, and how they are implemented in the codebase, 
+    and how they are related to the billing system,
+
+    then generate or update MD document that describe the different pricing models supported by morpheus-ui, 
+    with its implementation details in the codebase, and its relationship with the billing system, 
+    you can generate diagrams using draw.io for more elaboration, in generated MD document elaborate 
+    more the why and how the different pricing models are implemented and related to the billing system in morpheus-ui.
+
+
+
+tasks:
+  default:
+    desc: ""
+    vars:
+      DIRS:
+        sh: |
+          printf "Enter morpheus-ui directory path: " >&2
+          read dir </dev/tty
+          echo "$dir"
+    cmds:
+      - task: copilot:copilot
+        vars:
+          DIRS: "{{.DIRS}}"
+          MODEL: "claude-sonnet-4.5"
+          PROMPT: "{{.copilot_prompt}}"
